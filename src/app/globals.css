@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. The palette comes from survey maps:
+ * mylar drafting film, ink linework, contour brown, water blue
+ * and the magenta used for benchmarks and survey marks.
+ */
+@theme {
+  --color-mylar: #edf0ea;
+  --color-mylar-2: #e2e7df;
+  --color-fog: #c6cfc7;
+  --color-ink: #0f2a2f;
+  --color-ink-2: #3c5257;
+  --color-contour: #a57a45;
+  --color-water: #2d6a88;
+  --color-benchmark: #b0256a;
+  --color-night: #0f2a2f;
+  --color-night-2: #1a3a40;
+  --color-night-line: #3d6066;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+
+  /* Modular scale, ratio 1.25 from a 1.0625rem body */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.328rem;
+  --text-xl: 1.66rem;
+  --text-2xl: 2.075rem;
+  --text-3xl: 2.594rem;
+  --text-4xl: 3.242rem;
+
+  --ease-survey: cubic-bezier(0.22, 0.61, 0.24, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --legend-w: 13.5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background: var(--color-mylar);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: var(--text-base);
+    line-height: 1.62;
+    font-optical-sizing: auto;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection { background: var(--color-benchmark); color: var(--color-mylar); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-benchmark);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+}
+
+@layer components {
+  /* Numbers that should line up (coordinates, dates, counts) */
+  .figures { font-variant-numeric: lining-nums tabular-nums; }
+
+  .display { font-family: var(--font-display); }
+
+  .prose-measure { max-width: 64ch; }
+
+  .link {
+    color: var(--color-water);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-water) 40%, transparent);
+    transition: text-decoration-color 160ms var(--ease-survey);
+  }
+  .link:hover { text-decoration-color: currentColor; }
+
+  .on-night .link { color: #8cc3d9; }
+
+  /* Hairline contour rule: a wavy line drawn as a background so it scales */
+  .contour-rule {
+    height: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cpath d='M0 5 C 20 1, 40 9, 60 5 S 100 1, 120 5' fill='none' stroke='%23a57a45' stroke-width='1'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 120px 10px;
+    opacity: 0.7;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--color-ink);
+    color: var(--color-mylar);
+    padding: 0.6rem 1rem;
+    font-family: var(--font-display);
+  }
+  .skip-link:focus { top: 1rem; }
+}
+
+/* Hero: the one orchestrated load sequence on the site */
+@layer components {
+  .summit { left: var(--wx); top: var(--wy); opacity: 0; animation: summit-in 700ms var(--ease-survey) forwards; }
+  @media (orientation: portrait) { .summit { left: var(--tx); top: var(--ty); } }
+  .hero-in { opacity: 0; animation: hero-in 900ms var(--ease-survey) forwards; }
+  /* The name is the largest paint: it rises into place but is never invisible. */
+  .hero-rise { animation: hero-rise 900ms var(--ease-survey) both; }
+}
+@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hero-rise { from { transform: translateY(18px); } to { transform: none; } }
+@keyframes summit-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.sheet-in { animation: hero-in 260ms var(--ease-survey); }
