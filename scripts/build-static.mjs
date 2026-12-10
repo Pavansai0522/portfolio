@@ -45,7 +45,9 @@ try {
   // A junction on Windows needs no admin rights or developer mode; it must point at an absolute path.
   symlinkSync(resolve("node_modules"), link, process.platform === "win32" ? "junction" : "dir");
 
-  run([resolve("node_modules/next/dist/bin/next"), "build"], {
+  // Webpack, not Turbopack (the Next 16 default): make-relative.mjs rewrites webpack's asset
+  // layout, while Turbopack writes absolute /_next/ chunk paths into the RSC payload.
+  run([resolve("node_modules/next/dist/bin/next"), "build", "--webpack"], {
     STATIC_EXPORT: "1",
     ...(preview ? { NEXT_PUBLIC_STATIC_PREVIEW: "1" } : {}),
   });

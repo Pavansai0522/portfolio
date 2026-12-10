@@ -6,7 +6,7 @@ A personal site built as a survey map. The hero is a live topographic terrain dr
 
 | Concern | Choice | Why |
 | --- | --- | --- |
-| Framework | Next.js 15 (App Router), React 19, TypeScript | Static generation for every page, one API route for the contact form |
+| Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript | Static generation for every page, one API route for the contact form |
 | Styling | Tailwind CSS 4 with tokens in `src/app/globals.css` | Design tokens live in one `@theme` block |
 | Type | Bricolage Grotesque (display) and Source Serif 4 (body), self-hosted via Fontsource | No third-party font requests |
 | Motion | CSS keyframes, Canvas 2D | No animation library needed; the terrain is ~200 lines of marching squares |
