@@ -51,7 +51,7 @@ export const alsoUsed: string[] = [
   "JavaScript", "HTML5", "CSS / SCSS", "Nx monorepo", "Figma",
   "NestJS", ".NET", "GraphQL", "Microservices",
   "MySQL", "SQL Server", "MongoDB", "Redis", "BigQuery", "Databricks", "Supabase",
-  "FAISS", "Ollama", "Claude API", "AWS Bedrock", "Azure OpenAI", "Vertex AI", "TensorFlow", "PyTorch",
+  "FAISS", "Ollama", "Claude API", "LiteLLM", "AWS Bedrock", "Azure OpenAI", "Vertex AI", "TensorFlow", "PyTorch",
   "Azure", "GCP", "Kubernetes", "Terraform", "Git",
   "Cursor", "Claude Code", "GitHub Copilot",
 ];
