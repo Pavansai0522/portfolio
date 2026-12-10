@@ -40,7 +40,7 @@ export const projects: Project[] = [
     dimension: "intelligence",
     privateCode: "client",
     summary:
-      "A multi-agent AI system that reads a Jira defect, retrieves evidence from 600+ Java repositories with RAG over FAISS and a Neo4j knowledge graph, routes by confidence, and proposes a root cause and fix for an engineer to approve.",
+      "A multi-agent AI system that reads a Jira defect, retrieves evidence from 600+ Java repositories with RAG over FAISS and a Neo4j knowledge graph, routes by confidence, and uses Claude through a LiteLLM gateway to propose a root cause and fix for an engineer to approve.",
     marker: { value: "628", label: "Java repositories mapped into one knowledge graph" },
     role: "Engineer on the AADR team, working across the agent pipeline, knowledge-graph queries and the Jira and GitLab integrations.",
     problem:
