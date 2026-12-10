@@ -19,6 +19,8 @@ export const site = {
   /** Put the PDF at public/resume.pdf. Résumé links appear only once the file exists. */
   resume: "/resume.pdf",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://pavansai.dev",
+  /** This site's public source code. Linked from the footer and the "This site" skill notes. */
+  source: "https://github.com/Pavansai0522/portfolio",
   description:
     "Pavansai Dasari is a software engineer for AI and data with six years of full-stack experience: AI agent pipelines, data pipelines and web platforms, plus photographs of the places in between.",
   yearsExperience: 6,

@@ -55,6 +55,7 @@ test.describe("links and SEO", () => {
     const hrefs = await page.$$eval("a[href^='http']", (as) => as.map((a) => (a as HTMLAnchorElement).href));
     for (const h of hrefs) expect(() => new URL(h)).not.toThrow();
     expect(hrefs.every((h) => h.startsWith("https://"))).toBe(true);
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: /Source on GitHub/ })).toHaveAttribute("href", /github\.com\/.+\/portfolio/);
   });
 
   test("sitemap, robots, Open Graph and structured data", async ({ page, request }, info) => {

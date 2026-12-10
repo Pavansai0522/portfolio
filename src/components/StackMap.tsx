@@ -4,6 +4,7 @@ import Link from "@/components/AppLink";
 import { useState } from "react";
 import { skills, skillGroups, alsoUsed } from "@/content/skills";
 import { projects } from "@/content/projects";
+import { site } from "@/content/site";
 
 /**
  * The toolkit as an index, not a badge wall: choose a tool and the
@@ -65,7 +66,14 @@ export default function StackMap() {
         {skill.notes && (
           <ul className="mt-4 space-y-2 text-sm">
             {skill.notes.map((n) => (
-              <li key={n} className="grid grid-cols-[0.8rem_1fr]"><span aria-hidden="true" className="text-contour">&ndash;</span>{n}</li>
+              <li key={n} className="grid grid-cols-[0.8rem_1fr]">
+                <span aria-hidden="true" className="text-contour">&ndash;</span>
+                {n.startsWith("This site") ? (
+                  <a href={site.source} target="_blank" rel="noopener noreferrer" className="link">
+                    {n}<span className="sr-only"> (source on GitHub, opens in a new tab)</span>
+                  </a>
+                ) : n}
+              </li>
             ))}
           </ul>
         )}
