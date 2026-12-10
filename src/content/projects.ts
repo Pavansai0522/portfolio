@@ -133,18 +133,22 @@ export const projects: Project[] = [
       { layer: "Marketing calendar", detail: "Reminders and notes tied to email campaigns." },
       { layer: "Logo builder", detail: "A design tool for customers to create a logo." },
     ],
-    stack: ["Angular", "Nx monorepo", "TypeScript", "SVG", "REST APIs"],
+    stack: ["Angular", "Nx monorepo", "TypeScript", "Tailwind CSS", "SVG", "REST APIs"],
     challenges: [
       {
         title: "Rebuilding the logo builder",
-        detail: "The first version rendered logos as PNG images. The client needed SVG, so I rebuilt the component from scratch around vector output, which keeps logos sharp at any size and editable after export.",
+        detail: "The first version rendered logos as PNG images. The client needed SVG, so I rebuilt the component from scratch around vector output, which keeps logos pixel-sharp at any size, editable after export, and opened up many more design variations.",
+      },
+      {
+        title: "A faster frontend",
+        detail: "The refactor moved the apps to the newer Tailwind CSS, and the apps run faster as a result.",
       },
       {
         title: "Shared code without coupling",
         detail: "The Nx monorepo let the apps share libraries and components while building and testing only what changed.",
       },
     ],
-    outcome: "Five apps refactored and integrated into one customer platform, with the logo builder producing true vector output.",
+    outcome: "Shipped: five faster apps working as one customer platform, and a logo builder whose SVG output stays pixel-sharp at any size and offers many more design variations.",
   },
   {
     slug: "verizon-platforms",
